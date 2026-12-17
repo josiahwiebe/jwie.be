@@ -1,51 +1,39 @@
-import { getPage } from '~/lib/posts.server'
-import { markdownToHtml } from '~/lib/markdown.server'
-import { PostContent } from '~/components/PostContent'
+import { getPage } from '~/lib/content.server'
+import { isoDay, longDate } from '~/lib/format'
+import { seo } from '~/lib/meta'
+import { Prose } from '~/components/Prose'
 import type { Route } from './+types/page'
 
-/**
- * Loader for dynamic static pages (online, uses).
- * Valid pages are determined by filesystem - if the .md file exists, it's valid.
- */
-export async function loader({ params }: Route.LoaderArgs) {
-  const page = await getPage(params.slug)
-
-  if (!page) {
-    throw new Response('Not Found', { status: 404 })
-  }
-
-  const html = await markdownToHtml(page.content)
-
+/** Ghost pages: /uses, /online. */
+export function loader({ params }: Route.LoaderArgs) {
+  const page = getPage(params.slug)
+  if (!page) throw new Response('Not Found', { status: 404 })
   return {
-    page: {
-      ...page,
-      html,
-    },
+    title: page.title,
+    excerpt: page.excerpt,
+    deck: page.deck,
+    html: page.html,
+    updated: longDate(page.updatedAt),
+    updatedIso: isoDay(page.updatedAt),
   }
 }
 
-export function meta({ data }: Route.MetaArgs) {
-  const title = data?.page.frontmatter.title ?? 'Page'
-  return [
-    { title: `Josiah Wiebe – ${title}` },
-    { name: 'description', content: data?.page.frontmatter.excerpt ?? '' },
-    { property: 'og:title', content: title },
-    { property: 'og:description', content: data?.page.frontmatter.excerpt ?? '' },
-    { property: 'og:image', content: `/api/og?title=${encodeURIComponent(title)}` },
-  ]
-}
+export const meta: Route.MetaFunction = ({ data }) => seo({ title: data?.title, description: data?.excerpt })
 
-/**
- * Dynamic static page (online, uses).
- */
-export default function StaticPage({ loaderData }: Route.ComponentProps) {
-  const { page } = loaderData
-
+export default function Page({ loaderData: page }: Route.ComponentProps) {
   return (
-    <PostContent
-      title={page.frontmatter.title}
-      subtitle={page.frontmatter.subtitle}
-      html={page.html}
-    />
+    <article className="post">
+      <header className="m-row post-head">
+        <div className="m-main">
+          <h1>{page.title}</h1>
+          {page.deck && <p className="deck" dangerouslySetInnerHTML={{ __html: page.deck }} />}
+        </div>
+        <aside className="m-note post-meta">
+          <span>Updated</span>
+          <time dateTime={page.updatedIso}>{page.updated}</time>
+        </aside>
+      </header>
+      <Prose html={page.html} />
+    </article>
   )
 }

@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/logbook",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
       "source": "/api/feed/rss",
       "destination": "/feed.xml",
       "permanent": true

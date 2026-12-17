@@ -1,39 +1,15 @@
+import fs from 'node:fs'
 import type { Config } from '@react-router/dev/config'
-import { vercelPreset } from '@vercel/react-router/vite';
-import { getAllPostSlugs, getPageSlugs, getSectionSlugs } from './app/lib/posts.server'
+import { vercelPreset } from '@vercel/react-router/vite'
+import { entryPath, HOME_SLUG, type Content } from './app/lib/content'
 
 export default {
   ssr: true,
   presets: [vercelPreset()],
+  /** Every page is static. Content comes from .ghost/content.json, written by scripts/sync-ghost.ts. */
   async prerender() {
-    const sections = await getSectionSlugs()
-
-    // Static routes
-    const staticRoutes = ['/', '/playground']
-
-    // Build section routes dynamically
-    const sectionRoutes = await Promise.all(
-      sections.map(async (section) => {
-        const slugs = await getAllPostSlugs(section)
-        return [
-          `/${section}`,
-          ...slugs.map((slug) => `/${section}/${slug}`),
-        ]
-      })
-    )
-
-    // Playground special routes
-    const playgroundSlugs = await getAllPostSlugs('playground')
-
-    // Static pages
-    const pageSlugs = await getPageSlugs()
-
-    return [
-      ...staticRoutes,
-      ...sectionRoutes.flat(),
-      '/playground/lastfm',
-      ...playgroundSlugs.map((slug) => `/playground/${slug}`),
-      ...pageSlugs.map((slug) => `/${slug}`),
-    ]
+    const content: Content = JSON.parse(fs.readFileSync('.ghost/content.json', 'utf8'))
+    const pages = content.pages.filter((p) => p.slug !== HOME_SLUG)
+    return ['/', '/blog', '/playground', ...content.posts.map(entryPath), ...pages.map(entryPath)]
   },
 } satisfies Config

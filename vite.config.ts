@@ -1,10 +1,9 @@
 import { reactRouter } from '@react-router/dev/vite'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import path from 'node:path'
 
 export default defineConfig({
-  plugins: [tailwindcss(), reactRouter()],
+  plugins: [reactRouter()],
   resolve: {
     alias: {
       '~': path.resolve(__dirname, './app'),
@@ -12,5 +11,14 @@ export default defineConfig({
   },
   build: {
     target: 'ES2022',
+  },
+  // Dev only: allow the dev server to be opened over Tailscale.
+  server: {
+    allowedHosts: ['.ts.net'],
+  },
+  // Experiments are lazy-loaded, so Vite would discover these late and re-bundle mid-session,
+  // leaving two copies of React on the page. Bundle them up front.
+  optimizeDeps: {
+    include: ['recharts', 'nuqs/adapters/react-router/v7'],
   },
 })
