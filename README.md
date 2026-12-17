@@ -30,6 +30,9 @@ markdown in `content/` as a backup. Nothing reads those files.
 - Embed an experiment with an HTML card: `<div data-experiment="lastfm"></div>`. Add
   `data-width="full"` to run it the full width of the browser. Experiments are registered in
   `app/experiments.tsx`.
+- A playground post whose slug is in `stages` (also `app/experiments.tsx`) is laid out by that piece
+  instead: `negroni` pours its drink on a band of tiles between the header and the write-up. The post needs no
+  placeholder, just the slug.
 
 ## Fonts
 

@@ -1,9 +1,10 @@
+import { Suspense } from 'react'
 import { Link } from 'react-router'
 import { getPost, morePosts } from '~/lib/content.server'
 import { entryPath } from '~/lib/content'
 import { isoDay, longDate, year } from '~/lib/format'
 import { seo } from '~/lib/meta'
-import { isExperiment, placeholder } from '~/experiments'
+import { isExperiment, isStage, placeholder, stages } from '~/experiments'
 import { Prose } from '~/components/Prose'
 import type { Route } from './+types/post'
 
@@ -12,6 +13,8 @@ export function loader({ params }: Route.LoaderArgs) {
   if (!post) throw new Response('Not Found', { status: 404 })
 
   const isExp = post.section === 'playground'
+  // A playground post whose slug is a stage piece opens on that piece.
+  const stage = isExp && isStage(post.slug) ? post.slug : null
   // A playground post whose slug is a registered experiment gets it, even without a placeholder.
   const html =
     isExp && isExperiment(post.slug) && !post.html.includes('data-experiment')
@@ -20,6 +23,7 @@ export function loader({ params }: Route.LoaderArgs) {
 
   return {
     isExp,
+    stage,
     title: post.title,
     excerpt: post.excerpt,
     deck: post.deck,
@@ -58,6 +62,43 @@ export default function Post({ loaderData: post }: Route.ComponentProps) {
       </p>
     </footer>
   )
+
+  // A stage piece takes over the post, and places the post's header and body itself.
+  if (post.stage) {
+    const Stage = stages[post.stage]
+    const head = (
+      <header>
+        <h1>{post.title}</h1>
+        {post.deck && <p className="deck" dangerouslySetInnerHTML={{ __html: post.deck }} />}
+        <p className="x-meta">
+          <Link className="back" to={back.to}>
+            ← {back.label}
+          </Link>
+          <time dateTime={post.datetime}>{post.date}</time>
+        </p>
+      </header>
+    )
+    const body = (
+      <>
+        <Prose html={post.html} className="prose x-prose" />
+        {more}
+      </>
+    )
+    return (
+      <article className="post is-exp is-stage">
+        <Suspense
+          fallback={
+            <>
+              <div className="x-head">{head}</div>
+              {body}
+            </>
+          }
+        >
+          <Stage head={head} body={body} />
+        </Suspense>
+      </article>
+    )
+  }
 
   // Experiments flip the layout: the margin becomes a meta bar above the body,
   // so the experiment can use the full width.

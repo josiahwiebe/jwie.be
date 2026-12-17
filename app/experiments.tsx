@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react'
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7'
 
 const LastFmStats = lazy(() => import('~/lastfm/app'))
@@ -33,6 +33,22 @@ export const isExperiment = (name: string | undefined): name is ExperimentName =
 /** Placeholder HTML for an experiment, as it would appear in a Ghost HTML card. */
 export const placeholder = (name: ExperimentName) =>
   `<div data-experiment="${name}" data-width="${experiments[name].width}"></div>`
+
+/** What a stage piece gets from its post, already rendered: its header, and its write-up and links. */
+export type StageProps = { head: ReactNode; body: ReactNode }
+
+/**
+ * Pieces that lay out their own playground post: the post whose slug matches hands its
+ * header and write-up to the piece, which places them around itself. Nothing goes in the
+ * Ghost post for these; the slug is enough.
+ */
+export const stages = {
+  negroni: lazy(() => import('~/negroni/drink')),
+} satisfies Record<string, ComponentType<StageProps>>
+
+export type StageName = keyof typeof stages
+
+export const isStage = (name: string | undefined): name is StageName => !!name && Object.hasOwn(stages, name)
 
 export function ExperimentView({ name }: { name: ExperimentName }) {
   const { Component } = experiments[name]
