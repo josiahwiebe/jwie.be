@@ -1,0 +1,382 @@
+/*
+ * Last.fm stats, styled like the rest of the site: mono labels, hairline rules, site colours.
+ * Unlayered on purpose, so it wins over the site's prose rules inside the experiment.
+ */
+.lfm {
+  --lfm-error: #b3261e;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .lfm {
+  --lfm-error: #f08a84;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lfm {
+    --lfm-error: #f08a84;
+  }
+}
+
+.lfm :where(h3, p, dl, dd, ul, table) {
+  margin: 0;
+}
+.lfm .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lfm .muted {
+  color: var(--muted);
+}
+.lfm .num {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- form ---- */
+.lfm-form {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.1rem 0 1.25rem;
+}
+.lfm-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+@media (min-width: 48rem) {
+  .lfm-fields {
+    grid-template-columns: 1fr 1fr 0.75fr 0.75fr;
+  }
+}
+@media (max-width: 30rem) {
+  .lfm-fields {
+    grid-template-columns: 1fr;
+  }
+}
+.lfm-field {
+  display: grid;
+  gap: 0.3rem;
+}
+.lfm-field > span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.lfm input {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.5rem 0.6rem;
+  color-scheme: inherit;
+}
+.lfm input:hover {
+  border-color: var(--muted);
+}
+.lfm input:focus-visible {
+  outline: 2px solid var(--note);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.lfm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.1rem;
+}
+.lfm-cache {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* ---- buttons ---- */
+.lfm-button {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lfm-button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+.lfm-button.primary {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+  padding-inline: 1.1rem;
+}
+.lfm-button.primary:hover:not(:disabled) {
+  background: var(--note);
+  border-color: var(--note);
+}
+.lfm-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---- progress and errors ---- */
+.lfm-progress {
+  margin-top: 1.25rem;
+}
+.lfm-progress-bar {
+  height: 2px;
+  background: var(--rule);
+}
+.lfm-progress-bar > div {
+  height: 100%;
+  background: var(--note);
+  transition: width 200ms linear;
+}
+.lfm-progress p {
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.lfm-error {
+  margin-top: 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--lfm-error);
+  color: var(--lfm-error);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+/* ---- headline numbers ---- */
+.lfm-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 48rem) {
+  .lfm-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.lfm-stats > div {
+  padding: 0.85rem 1rem 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.lfm-stats dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.lfm-stats dd {
+  margin-top: 0.25rem;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.lfm-stats dd span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ---- sections, charts, tables ---- */
+.lfm-section {
+  margin-top: 2.25rem;
+}
+.lfm-section > h3 {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  color: var(--muted);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.75rem;
+}
+.lfm-charts {
+  display: grid;
+  gap: 0 2.5rem;
+}
+@media (min-width: 52rem) {
+  .lfm-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.lfm-chart {
+  width: 100%;
+}
+.lfm-chart .recharts-surface {
+  overflow: visible;
+}
+.lfm-tooltip {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.lfm-tooltip strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.lfm-tooltip img {
+  margin-bottom: 0.4rem;
+  border-radius: 2px;
+}
+.lfm-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+.lfm-table-wrap {
+  overflow-x: auto;
+}
+.lfm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.lfm-table th {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: left;
+  padding: 0 1rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.lfm-table td {
+  padding: 0.45rem 1rem 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.lfm-table :is(th, td):last-child {
+  padding-right: 0;
+}
+.lfm-edit td {
+  vertical-align: middle;
+  min-width: 9rem;
+}
+.lfm-edit td.duration {
+  min-width: 6rem;
+  width: 6rem;
+}
+.lfm-edit input {
+  padding: 0.35rem 0.5rem;
+}
+.lfm-row-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+/* ---- MusicBrainz dialog ---- */
+.lfm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.lfm-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 14, 0.45);
+}
+.lfm-modal-panel {
+  position: relative;
+  width: min(34rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.lfm-modal-panel > h3 {
+  font-weight: 400;
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+.lfm-modal-track {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+.lfm-modal-track > div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+}
+.lfm-modal-track dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding-top: 0.2rem;
+}
+.lfm .lfm-recordings {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.lfm .lfm-recordings li {
+  margin: 0;
+}
+.lfm-recordings button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.55rem 0.25rem;
+  cursor: pointer;
+}
+.lfm-recordings button:hover {
+  background: var(--code-bg);
+}
+.lfm-recordings .muted {
+  grid-column: 1;
+  font-size: 0.85rem;
+}
+.lfm-recordings .num {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.lfm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}

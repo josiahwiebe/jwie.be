@@ -9,6 +9,8 @@ import type { Track, Stats } from './types'
 import { formatNumber } from './utils'
 import { TopTracks } from './components/top-tracks'
 import { TopArtists } from './components/top-artists'
+import { axis, ChartTooltip } from './components/chart'
+import './lastfm.css'
 
 export default function LastFmStats() {
   const [username, setUsername] = useQueryState('username', { defaultValue: '' })
@@ -83,117 +85,109 @@ export default function LastFmStats() {
       const dailyData = stats.dailyStats || []
       return {
         data: dailyData,
-        title: 'Minutes Listened per Day',
+        title: 'Minutes listened per day',
         dataKey: 'date',
       }
     } else {
       return {
         data: stats.monthlyStats,
-        title: 'Minutes Listened per Month',
+        title: 'Minutes listened per month',
         dataKey: 'month',
       }
     }
   }
 
   const { data: timeData, title: timeChartTitle, dataKey: timeDataKey } = getTimeData()
+  const shown = partialStats || stats
 
   return (
-    <div className='space-y-4'>
-      <div className='bg-white shadow rounded-lg p-6 dark:bg-slate-700'>
-        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4'>
-          <input
-            className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-slate-400 dark:focus:ring-amber-300'
-            placeholder='Last.fm Username'
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-          />
-          <input
-            className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-slate-400 dark:focus:ring-amber-300'
-            placeholder='Last.fm API Key'
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-          />
-          <input
-            className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-slate-400 dark:focus:ring-amber-300'
-            type='date'
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-          />
-          <input
-            className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-slate-400 dark:focus:ring-amber-300'
-            type='date'
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-          />
+    <div className='lfm'>
+      <form
+        className='lfm-form'
+        onSubmit={(e) => {
+          e.preventDefault()
+          handleFetchStats()
+        }}>
+        <div className='lfm-fields'>
+          <label className='lfm-field'>
+            <span>Username</span>
+            <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete='username' required />
+          </label>
+          <label className='lfm-field'>
+            <span>API key</span>
+            <input value={apiKey} onChange={(e) => setApiKey(e.target.value)} autoComplete='off' required />
+          </label>
+          <label className='lfm-field'>
+            <span>From</span>
+            <input type='date' value={fromDate} onChange={(e) => setFromDate(e.target.value)} required />
+          </label>
+          <label className='lfm-field'>
+            <span>To</span>
+            <input type='date' value={toDate} onChange={(e) => setToDate(e.target.value)} required />
+          </label>
         </div>
-        <div className='flex flex-col sm:flex-row justify-between items-center'>
-          <button
-            className='px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/80 hover:cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 w-full sm:w-auto'
-            onClick={handleFetchStats}
-            disabled={loading}>
-            {loading ? 'Calculating...' : 'Calculate Stats'}
+        <div className='lfm-actions'>
+          <button type='submit' className='lfm-button primary' disabled={loading}>
+            {loading ? 'Calculating…' : 'Calculate stats'}
           </button>
-          <div className='text-sm text-gray-500 w-full sm:w-auto mt-2 sm:mt-0'>
-            Cached track durations: {cacheCount}
-            <button
-              className='ml-0 sm:ml-2 px-2 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50'
-              onClick={handleClearCache}>
-              Clear Cache
+          <span className='lfm-cache'>
+            {formatNumber(cacheCount)} track durations cached
+            <button type='button' className='lfm-button' onClick={handleClearCache} disabled={cacheCount === 0}>
+              Clear cache
             </button>
-          </div>
+          </span>
         </div>
-      </div>
+      </form>
 
       {loading && (
-        <div className='bg-white shadow rounded-lg p-6 dark:bg-slate-700'>
-          <div className='w-full bg-gray-200 rounded-full h-2.5'>
-            <div className='bg-primary h-2.5 rounded-full' style={{ width: `${progress}%` }}></div>
+        <div className='lfm-progress' role='status'>
+          <div className='lfm-progress-bar'>
+            <div style={{ width: `${progress}%` }} />
           </div>
-          <p className='text-center mt-2 dark:text-slate-300'>
-            {phase === 'fetching' ? 'Getting recent scrobbles' : 'Processing tracks'}: {progress.toFixed(2)}%
+          <p>
+            {phase === 'fetching' ? 'Getting recent scrobbles' : 'Processing tracks'} · {progress.toFixed(0)}%
           </p>
         </div>
       )}
 
-      {error && <div className='text-red-500 p-4 bg-red-100 rounded'>{error}</div>}
+      {error && (
+        <p className='lfm-error' role='alert'>
+          {error}
+        </p>
+      )}
 
-      {(partialStats || stats) && (
+      {shown && (
         <>
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
-            <StatCard
-              title='Total Listening Time'
-              subtitle='minutes'
-              value={(partialStats || stats)?.totalMinutes || 0}
-            />
-            <StatCard title='Total Tracks' value={formatNumber((partialStats || stats)?.totalTracks || 0)} />
-            <StatCard
-              title='Unique Artists'
-              value={formatNumber(Object.keys((partialStats || stats)?.artists || {}).length)}
-            />
-            <StatCard title='Unique Tracks' value={formatNumber((partialStats || stats)?.uniqueTracks || 0)} />
-          </div>
+          <dl className='lfm-stats'>
+            <StatCard title='Listening time' subtitle='minutes' value={shown.totalMinutes || 0} />
+            <StatCard title='Tracks played' value={formatNumber(shown.totalTracks || 0)} />
+            <StatCard title='Artists' value={formatNumber(Object.keys(shown.artists || {}).length)} />
+            <StatCard title='Different tracks' value={formatNumber(shown.uniqueTracks || 0)} />
+          </dl>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            {stats && (
-              <>
-                <div className='bg-white shadow rounded-lg p-6 dark:bg-slate-700'>
-                  <h2 className='text-xl font-semibold mb-4 dark:text-slate-300'>{timeChartTitle}</h2>
-                  <div className='h-[300px]'>
-                    <ResponsiveContainer width='100%' height='100%'>
-                      <BarChart data={timeData}>
-                        <XAxis dataKey={timeDataKey} />
-                        <YAxis tickFormatter={(value) => formatNumber(value)} />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Bar dataKey='minutes' fill='var(--color-primary)' />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
+          {stats && (
+            <div className='lfm-charts'>
+              <section className='lfm-section'>
+                <h3>{timeChartTitle}</h3>
+                <div className='lfm-chart' style={{ height: 280 }}>
+                  <ResponsiveContainer width='100%' height='100%'>
+                    <BarChart data={timeData} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
+                      <XAxis dataKey={timeDataKey} {...axis} />
+                      <YAxis tickFormatter={(value) => formatNumber(value)} width={48} {...axis} />
+                      <Tooltip
+                        cursor={{ fill: 'var(--code-bg)' }}
+                        content={
+                          <ChartTooltip render={(p) => [p.label, `${formatNumber(p.payload[0]?.value ?? 0)} minutes`]} />
+                        }
+                      />
+                      <Bar dataKey='minutes' fill='var(--note)' radius={[2, 2, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
                 </div>
-
-                <AlbumChart albums={stats.topAlbums} />
-              </>
-            )}
-          </div>
+              </section>
+              <AlbumChart albums={stats.topAlbums} />
+            </div>
+          )}
 
           {stats && (
             <>
@@ -214,22 +208,12 @@ export default function LastFmStats() {
 function StatCard({ title, value, subtitle }: { title: string; value: string | number; subtitle?: string }) {
   const displayValue = typeof value === 'number' && !isNaN(value) ? formatNumber(value) : value
   return (
-    <div className='bg-white shadow rounded-lg p-6 dark:bg-slate-700'>
-      <h3 className='text-md font-semibold dark:text-slate-300'>{title}</h3>
-      <p className='mt-2 text-3xl font-semibold text-primary'>{displayValue}</p>
-      {subtitle && <p className='text-sm text-gray-500 dark:text-slate-300'>{subtitle}</p>}
+    <div>
+      <dt>{title}</dt>
+      <dd>
+        {displayValue}
+        {subtitle && <span> {subtitle}</span>}
+      </dd>
     </div>
   )
-}
-
-const CustomTooltip: React.FC<any> = ({ active, payload, label }) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className='bg-white dark:bg-slate-600 p-4 rounded shadow'>
-        <p className='font-bold dark:text-slate-200'>{label}</p>
-        <p className='dark:text-slate-300'>{formatNumber(payload[0].value)} minutes</p>
-      </div>
-    )
-  }
-  return null
 }
