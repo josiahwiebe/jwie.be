@@ -6,3 +6,7 @@ public/css/
 dist/
 .react-router/
 build/
+# Built from Ghost and Vercel Blob at build time; never committed
+.ghost/
+public/ghost-images/
+public/fonts/licensed/
