@@ -419,6 +419,8 @@ async function fetchAllPosts(): Promise<GhostPost[]> {
       const response = await api.posts.browse({
         limit: 50,
         page: page,
+        // The repo is public: back up published posts only, never drafts.
+        filter: 'status:published',
         include: 'tags,authors',
         formats: ['html', 'lexical']
       });
@@ -448,6 +450,7 @@ async function fetchAllPages(): Promise<GhostPage[]> {
       const response = await (api as any).pages.browse({
         limit: 50,
         page: page,
+        filter: 'status:published',
         formats: ['html', 'lexical']
       });
 

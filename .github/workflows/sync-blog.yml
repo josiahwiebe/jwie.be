@@ -1,16 +1,12 @@
-name: Sync content (Ghost → MD)
+name: Back up Ghost to markdown
 
+# Ghost is the source of truth and the site builds straight from it (Ghost webhook →
+# Vercel deploy hook). This keeps a one-way markdown copy of published posts in content/.
+# If the Ghost server is offline, the run fails and the next night catches up.
 on:
+  schedule:
+    - cron: '0 10 * * *' # daily, 4am in Manitoba
   workflow_dispatch:
-    inputs:
-      event_type:
-        description: 'Event Type'
-        required: true
-        default: 'ghost-publish'
-        type: string
-  repository_dispatch:
-    types:
-      - ghost-publish
 
 jobs:
   export:
@@ -41,11 +37,10 @@ jobs:
             exit 0
           fi
 
-          # Generate commit message from changed files
           ADDED=$(git diff --cached --name-only --diff-filter=A | grep -E "^content/.+\.md$" | xargs -I {} basename {} .md 2>/dev/null | tr '\n' ', ' | sed 's/,$//')
           MODIFIED=$(git diff --cached --name-only --diff-filter=M | grep -E "^content/.+\.md$" | xargs -I {} basename {} .md 2>/dev/null | tr '\n' ', ' | sed 's/,$//')
 
-          MSG="auto-chore: content sync from Ghost"
+          MSG="auto-chore: markdown backup from Ghost"
           [ -n "$ADDED" ] && MSG="$MSG"$'\n\n'"Added: $ADDED"
           [ -n "$MODIFIED" ] && MSG="$MSG"$'\n\n'"Updated: $MODIFIED"
 
