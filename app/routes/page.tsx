@@ -11,6 +11,7 @@ export function loader({ params }: Route.LoaderArgs) {
   return {
     title: page.title,
     excerpt: page.excerpt,
+    ogImage: page.ogImage,
     deck: page.deck,
     html: page.html,
     updated: longDate(page.updatedAt),
@@ -18,7 +19,8 @@ export function loader({ params }: Route.LoaderArgs) {
   }
 }
 
-export const meta: Route.MetaFunction = ({ data }) => seo({ title: data?.title, description: data?.excerpt })
+export const meta: Route.MetaFunction = ({ data }) =>
+  seo({ title: data?.title, description: data?.excerpt, image: data?.ogImage })
 
 export default function Page({ loaderData: page }: Route.ComponentProps) {
   return (

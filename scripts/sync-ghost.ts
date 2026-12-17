@@ -22,6 +22,7 @@ type GhostItem = {
   updated_at: string
   reading_time?: number
   feature_image: string | null
+  og_image: string | null
   tags?: GhostTag[]
   primary_tag?: GhostTag | null
 }
@@ -82,6 +83,7 @@ async function main() {
       updatedAt: item.updated_at,
       readingTime: Math.max(1, item.reading_time ?? 1),
       featureImage: item.feature_image ? localUrl(item.feature_image, options) : null,
+      ogImage: item.og_image ? localUrl(item.og_image, options) : null,
       featured: (item.tags ?? []).some((t) => t.slug === SELECTED_TAG),
     }
   }

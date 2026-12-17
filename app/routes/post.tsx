@@ -26,6 +26,7 @@ export function loader({ params }: Route.LoaderArgs) {
     stage,
     title: post.title,
     excerpt: post.excerpt,
+    ogImage: post.ogImage,
     deck: post.deck,
     html,
     date: longDate(post.publishedAt),
@@ -35,7 +36,8 @@ export function loader({ params }: Route.LoaderArgs) {
   }
 }
 
-export const meta: Route.MetaFunction = ({ data }) => seo({ title: data?.title, description: data?.excerpt })
+export const meta: Route.MetaFunction = ({ data }) =>
+  seo({ title: data?.title, description: data?.excerpt, image: data?.ogImage })
 
 export default function Post({ loaderData: post }: Route.ComponentProps) {
   const back = post.isExp ? { to: '/playground', label: 'Experiments' } : { to: '/blog', label: 'Writing' }

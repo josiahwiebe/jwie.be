@@ -17,6 +17,8 @@ export type Entry = {
   updatedAt: string
   readingTime: number
   featureImage: string | null
+  /** The image set under "Facebook card" in Ghost's social settings, if any; replaces the generated card */
+  ogImage: string | null
   /** Tagged #selected in Ghost: shown under "Selected writing" on the home page */
   featured: boolean
 }
