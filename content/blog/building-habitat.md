@@ -15,7 +15,7 @@ A few weeks ago I [reviewed the HomeView](https://jwww.me/blog/homeview-the-fami
 Four days after publishing that, I made the first commit on my own version. It's called Habitat, and it runs on an iPad in our kitchen.
 
 ^^^
-![The Today screen: a large clock, the next two events, tonight's dinner and a portrait for each kid](/img/building-habitat/today-eloise-hayes.jpg)
+![The Today screen: a large clock, the next two events, tonight's dinner and a portrait for each kid](/img/building-habitat/today-eloise-hayes-27ac847e.jpg)
 ^^^ The Today screen. All of the screenshots here use a fictitious family.
 
 ## How I got here so quickly
@@ -33,7 +33,7 @@ The Today screen answers the questions we ask each other all day. What time is i
 Each kid has a portrait with a ring around it, and the ring fills in as they work through their morning. Tapping the portrait opens their list. Tapping a row checks it off. There are no profiles to set up, no Apple IDs and no invitations to my Home.
 
 ^^^
-![A kid's morning list, with one large row for each step](/img/building-habitat/sheet-eloise-hayes.jpg)
+![A kid's morning list, with one large row for each step](/img/building-habitat/sheet-eloise-hayes-a0051795.jpg)
 ^^^ One tap to open, one tap per step.
 
 Behind that are the rest of the things a family display should have:
@@ -47,7 +47,7 @@ Behind that are the rest of the things a family display should have:
 It's a web app, so the same thing runs on our phones. Anything a parent should decide sits behind a PIN.
 
 ^^^
-![The week view of the calendar, with events coloured by person](/img/building-habitat/calendar-eloise-hayes.jpg)
+![The week view of the calendar, with events coloured by person](/img/building-habitat/calendar-eloise-hayes-ab665b6f.jpg)
 ^^^ Events that belong to both kids get both colours.
 
 A couple of iOS Shortcuts fill in the rest. I keep my recipes in [Crouton](https://crouton.app), and a Shortcut keeps them in sync with Habitat, so they’re already there when we plan dinner. Another updates my current location, so the family can see who’s where without asking. The wall only gets a place name, and it disappears after 12 hours.
