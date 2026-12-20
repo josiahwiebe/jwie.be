@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7'
 
 const LastFmStats = lazy(() => import('~/lastfm/app'))
+const Azimuth = lazy(() => import('~/azimuth/app'))
 
 type Experiment = {
   Component: ComponentType
@@ -23,6 +24,7 @@ export const experiments = {
     ),
     width: 'page',
   },
+  azimuth: { Component: Azimuth, width: 'full' },
 } satisfies Record<string, Experiment>
 
 export type ExperimentName = keyof typeof experiments
