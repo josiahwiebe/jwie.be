@@ -79,7 +79,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </footer>
         <ScrollRestoration />
         <Scripts />
-        <Analytics />
+        {/* Whatever follows # stays with the visitor: shared booths keep a place and a floor plan there. */}
+        <Analytics beforeSend={(event) => ({ ...event, url: event.url.split('#')[0]! })} />
       </body>
     </html>
   )

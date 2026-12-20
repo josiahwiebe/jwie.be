@@ -1,0 +1,1458 @@
+/*
+ * Azimuth, styled like the rest of the site: mono labels, hairline rules, site colours.
+ * Unlayered on purpose, so it wins over the site's prose rules inside the experiment.
+ */
+.sun {
+  --sun: #d97a06;
+  --sun-night: #dcdde6;
+  --sun-blue: #6d8be6;
+  --sun-golden: #dc8468;
+  --sun-shade: #1b1b1f;
+  --sun-into: #c0341d;
+  --sun-poor: #dcdde4;
+  --sun-good: #f5b12e;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+:root[data-theme='dark'] .sun {
+  --sun: #ffb347;
+  --sun-night: #0c0c0e;
+  --sun-blue: #4f6bc4;
+  --sun-golden: #b8664c;
+  --sun-shade: #e7e7ea;
+  --sun-into: #e2573b;
+  --sun-poor: #34353e;
+  --sun-good: #f0b443;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .sun {
+    --sun: #ffb347;
+    --sun-night: #0c0c0e;
+    --sun-blue: #4f6bc4;
+    --sun-golden: #b8664c;
+    --sun-shade: #e7e7ea;
+    --sun-into: #e2573b;
+    --sun-poor: #34353e;
+    --sun-good: #f0b443;
+  }
+}
+
+.sun :where(p, dl, dd, ul, figure) {
+  margin: 0;
+}
+.sun :is(label > span, legend, summary, figcaption, dt, dd, button, input, select, h3, output, em),
+.sun :is(.sun-privacy, .sun-name, .sun-ticks, .sun-key, .sun-missing, .sun-hint) {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+.sun h3 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.sun :is(figcaption, legend, label > span, dt, .sun-privacy, .sun-name, .sun-ticks, .sun-key, .sun-hint) {
+  color: var(--muted);
+}
+.sun .sun-missing,
+.sun summary {
+  color: var(--note);
+}
+.sun summary {
+  cursor: pointer;
+}
+.sun .sun-missing {
+  margin-top: 1.25rem;
+}
+
+/* ---- buttons and fields ---- */
+.sun button {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+.sun button:hover {
+  border-color: var(--muted);
+}
+/* Hidden, not removed, so nothing shifts when a button comes and goes. */
+.sun button:disabled {
+  visibility: hidden;
+}
+.sun-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.sun :is(.sun-fields, .sun-settings, .sun-tall) :is(input:not([type='radio']), select) {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.45rem 0.6rem;
+  color-scheme: inherit;
+}
+.sun :is(.sun-fields, .sun-settings, .sun-tall) :is(input, select):hover {
+  border-color: var(--muted);
+}
+.sun :is(.sun-fields, .sun-settings, .sun-tall) :is(input, select):focus-visible {
+  outline: 2px solid var(--note);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.sun input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.sun :is(.sun-settings :is(input:not([type='radio']), .sun-switch label > span), .sun-fields :is(input, select)) {
+  height: 2.3rem;
+}
+/* iPhones give date fields a size of their own, unless told to drop their usual look. */
+@supports (-webkit-touch-callout: none) {
+  .sun input:is([type='date'], [type='datetime-local']) {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    line-height: 1.2;
+  }
+  .sun input::-webkit-date-and-time-value {
+    min-height: 0;
+    margin: 0;
+    text-align: left;
+  }
+}
+.sun .sun-unit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* a few choices side by side */
+.sun-switch {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sun-switch legend {
+  float: left;
+  padding: 0;
+}
+.sun-switch:has(label) {
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  justify-content: start;
+  gap: 0.25rem 0;
+}
+.sun-switch legend {
+  grid-column: 1 / -1;
+}
+.sun-switch label {
+  grid-row: 2;
+  position: relative;
+  cursor: pointer;
+}
+.sun-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.sun .sun-switch label > span {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-left-width: 0;
+  font-size: 0.78rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sun .sun-switch label:first-of-type > span {
+  border-left-width: 1px;
+  border-radius: 3px 0 0 3px;
+}
+.sun .sun-switch label:last-of-type > span {
+  border-radius: 0 3px 3px 0;
+}
+.sun .sun-switch input:checked + span {
+  color: var(--bg);
+  background: var(--note);
+  border-color: var(--note);
+}
+.sun-switch input:focus-visible + span {
+  outline: 2px solid var(--note);
+  outline-offset: 2px;
+}
+
+/* ---- the way in ---- */
+.sun {
+  max-width: 74rem;
+  margin-inline: auto;
+}
+.sun[data-dragging] {
+  outline: 2px dashed var(--note);
+  outline-offset: 0.75rem;
+}
+.sun-start {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+.sun-start > div {
+  display: grid;
+  gap: 1rem;
+  max-width: 30rem;
+}
+.sun-drop {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--muted);
+  border-radius: 3px;
+  text-align: center;
+  cursor: pointer;
+}
+.sun-drop:hover {
+  border-color: var(--note);
+  background: var(--code-bg);
+}
+.sun-drop strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--note);
+}
+:is(.sun-drop, .sun-change) input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+:is(.sun-drop, .sun-change):focus-within {
+  outline: 2px solid var(--note);
+  outline-offset: 3px;
+}
+
+/* ---- the reference: a strip once it's read, with the map and fields a click away ---- */
+.sun-reference {
+  border-top: 1px solid var(--ink);
+  padding: 0.9rem 0;
+}
+.sun-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}
+.sun-change {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  cursor: pointer;
+}
+.sun .sun-change > span:last-child {
+  color: var(--note);
+}
+.sun-change:hover > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.sun-change :is(img, .sun-thumb) {
+  width: 5.2rem;
+  height: 3.9rem;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.sun .sun-thumb {
+  display: grid;
+  place-items: center;
+  padding: 0.3rem;
+  text-align: center;
+  font-size: 0.66rem;
+  background: var(--code-bg);
+}
+.sun-facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+}
+.sun .sun-facts dd {
+  font-size: 0.82rem;
+}
+.sun-facts dd span {
+  margin-left: 0.7em;
+  color: var(--muted);
+}
+.sun-found:not(:empty) {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 44rem;
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.sun-adjust {
+  display: grid;
+  gap: 1.25rem 1.75rem;
+  margin-top: 1.25rem;
+}
+.sun-adjust .sun-picture {
+  position: relative;
+  align-self: start;
+  justify-self: start;
+}
+.sun-adjust .sun-picture img {
+  max-height: 22rem;
+  width: auto;
+  border-radius: 3px;
+}
+.sun-match {
+  display: grid;
+  gap: 1rem 1.75rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+.sun-match .sun-picture img {
+  width: 100%;
+  border-radius: 3px;
+}
+.sun-match-ask {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+.sun .sun-match h3 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.sun-match-ask > p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.sun .sun-match output {
+  /* Two lines, so the slider holds still while it's dragged. */
+  min-height: 3em;
+  font-size: 0.82rem;
+}
+.sun .sun-main {
+  color: var(--bg);
+  background: var(--note);
+  border-color: var(--note);
+}
+@media (min-width: 48rem) {
+  .sun-match {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+}
+.sun-line {
+  position: absolute;
+  inset-block: 0;
+  border-left: 2px solid var(--sun);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.sun .sun-line span {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.3rem;
+  padding: 0 0.35rem;
+  color: #1b1b1f;
+  background: #ffb347;
+  border-radius: 2px;
+}
+.sun-line[data-right] span {
+  left: auto;
+  right: 0.3rem;
+}
+.sun-where figcaption {
+  margin-top: 0.5rem;
+}
+.sun-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.8rem 1rem;
+}
+.sun-fields label {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.sun-fields .wide {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .sun-start {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .sun-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .sun-facts {
+    grid-column: auto;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--rule);
+  }
+  .sun-adjust {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+}
+
+/* ---- the stage ---- */
+.sun-stage {
+  border-top: 1px solid var(--ink);
+  padding-top: 1rem;
+}
+.sun-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.9rem 1.5rem;
+}
+.sun-settings > label {
+  display: grid;
+  gap: 0.25rem;
+}
+.sun-settings > label input[type='date'] {
+  width: 10.5rem;
+}
+.sun-settings .sun-unit input {
+  width: 5rem;
+}
+.sun-settings > details {
+  padding-bottom: 0.55rem;
+}
+.sun-settings > details[open] {
+  flex-basis: 100%;
+  padding-bottom: 0;
+}
+.sun-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  margin-top: 0.6rem;
+}
+.sun-sizes label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* One column on a phone, where the picture stays in view while what's below it is dragged. */
+.sun-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+.sun-seen {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-bottom: 0.5rem;
+  background: var(--bg);
+}
+.sun-shot {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+}
+.sun-verdicts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+.sun .sun-verdicts dd {
+  font-size: 0.82rem;
+}
+.sun-verdicts [data-tone] dd::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--sun-good);
+}
+.sun-verdicts [data-tone='fair'] dd::before {
+  background: linear-gradient(to right, var(--sun-good) 50%, var(--sun-poor) 50%);
+}
+.sun-verdicts [data-tone='poor'] dd::before {
+  background: var(--sun-into);
+}
+
+.sun-move {
+  display: grid;
+  gap: 0.6rem;
+}
+/* the choice of what moves fills its column */
+.sun-move .sun-switch {
+  justify-content: stretch;
+  grid-auto-columns: 1fr;
+}
+.sun .sun-move .sun-switch label > span {
+  text-align: center;
+}
+.sun-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  min-height: 2rem;
+}
+.sun .sun-head output {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.sun-head button {
+  margin-left: auto;
+}
+/* The thumb stops half its width from each end, so what it slides over is inset to match. */
+.sun-slider {
+  --thumb: 1.5rem;
+  --tall: 6.5rem;
+  position: relative;
+}
+.sun-moves,
+.sun-turns {
+  --tall: 1.5rem;
+}
+.sun-turns .sun-track {
+  background: var(--sun-poor);
+}
+.sun-track {
+  position: relative;
+  height: var(--tall);
+  margin-inline: calc(var(--thumb) / 2);
+  border-radius: 3px;
+}
+.sun-times .sun-track {
+  margin-top: 1.2rem;
+}
+.sun-track svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sun-hill {
+  position: absolute;
+  inset: 0;
+}
+.sun-phases {
+  display: flex;
+  height: 0.35rem;
+  margin: 0.3rem calc(var(--thumb) / 2) 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.sun-phases span {
+  flex-basis: 0;
+}
+.sun-night {
+  background: var(--sun-night);
+}
+.sun-blue {
+  background: var(--sun-blue);
+}
+.sun-golden {
+  background: var(--sun-golden);
+}
+.sun-day {
+  background: var(--code-bg);
+}
+.sun-track path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.sun-ground {
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+}
+.sun-curve {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sun-dot {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.sun-dot.down {
+  background: var(--bg);
+  border: 2px solid var(--sun);
+}
+/* A bracket over the hours to aim for. */
+.sun .sun-best-span {
+  position: absolute;
+  bottom: calc(100% + 0.1rem);
+  height: 0.35rem;
+  border: solid var(--ink);
+  border-width: 2px 2px 0;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--ink);
+}
+.sun .sun-best-span {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  padding-bottom: 0.6rem;
+}
+.sun-photo-mark {
+  position: absolute;
+  inset-block: -0.2rem;
+  border-left: 1px dashed var(--ink);
+}
+.sun-slider > input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--tall);
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.sun-slider > input::-webkit-slider-runnable-track {
+  height: var(--tall);
+  background: none;
+}
+.sun-slider > input::-moz-range-track {
+  height: var(--tall);
+  background: none;
+}
+.sun-slider > input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--tall);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--sun), var(--sun)) center / 1px 100% no-repeat;
+}
+.sun-slider > input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--tall);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--sun), var(--sun)) center / 1px 100% no-repeat;
+}
+/* The same blue dot as on the plan: if it's blue and round, it moves. */
+.sun :is(.sun-moves, .sun-turns) > input::-webkit-slider-thumb {
+  background: var(--note);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--note);
+}
+.sun :is(.sun-moves, .sun-turns) > input::-moz-range-thumb {
+  box-sizing: border-box;
+  background: var(--note);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--note);
+}
+.sun-ticks {
+  position: relative;
+  height: 1.2rem;
+  margin: 0.3rem calc(var(--thumb) / 2) 0;
+}
+.sun-times .sun-ticks span {
+  position: absolute;
+  translate: -50%;
+  white-space: nowrap;
+}
+:is(.sun-moves, .sun-turns) .sun-ticks {
+  display: flex;
+  justify-content: space-between;
+}
+.sun-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+}
+.sun-key span::before {
+  content: '';
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  background: var(--note);
+}
+.sun-key .fine::before {
+  background: var(--sun-good);
+}
+.sun-key .into::before {
+  background: var(--sun-into);
+}
+.sun-key .poor::before {
+  background: var(--sun-poor);
+}
+.sun-key .golden::before,
+.sun-key .blue::before {
+  height: 0.25rem;
+  vertical-align: 0.15em;
+  background: var(--sun-golden);
+}
+.sun-key .blue::before {
+  background: var(--sun-blue);
+}
+
+/* from above */
+.sun-plan-view {
+  display: block;
+  width: 100%;
+  background: var(--code-bg);
+  border-radius: 3px;
+}
+.sun-plan-view :is(path, polygon, circle) {
+  vector-effect: non-scaling-stroke;
+}
+.sun-plan-view text {
+  font-family: var(--mono);
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.sun-plan-view .sun-north {
+  fill: var(--ink);
+}
+.sun-plan-view .sun-scale-text {
+  text-anchor: start;
+}
+.sun-scale {
+  stroke: var(--muted);
+}
+.sun-shaded {
+  opacity: 0.25;
+}
+.sun-shaded polygon {
+  fill: var(--sun-shade);
+}
+.sun-shaded path {
+  vector-effect: none !important;
+  stroke: var(--sun-shade);
+  stroke-linecap: round;
+}
+.sun-view {
+  fill: var(--note);
+  fill-opacity: 0.12;
+}
+.sun-coach {
+  fill: var(--bg);
+  stroke: var(--ink);
+}
+.sun-glass {
+  fill: var(--ink);
+  fill-opacity: 0.55;
+}
+.sun-side {
+  stroke: var(--muted);
+  stroke-width: 4;
+}
+.sun-side.lit {
+  stroke: var(--sun);
+}
+/* Blue and round means it moves. The halo is on whatever the slider moves too. */
+.sun-grip {
+  cursor: grab;
+  touch-action: none;
+  fill: var(--note);
+  stroke: var(--bg);
+  stroke-width: 2.5;
+}
+.sun-grip:active {
+  cursor: grabbing;
+}
+.sun-grip .sun-hit,
+.sun-grip .sun-halo {
+  fill: transparent;
+  stroke: none;
+}
+.sun-grip[data-on] .sun-halo {
+  fill: var(--note);
+  fill-opacity: 0.25;
+}
+
+@media (min-width: 48rem) {
+  .sun-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: 'seen above' 'verdicts above' 'when move' 'key key';
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0.9rem 2rem;
+  }
+  .sun-seen {
+    grid-area: seen;
+    position: static;
+    padding: 0;
+  }
+  .sun-verdicts {
+    grid-area: verdicts;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .sun-verdicts > div {
+    display: block;
+    flex: 1 1 0;
+    padding: 0;
+  }
+  .sun-verdicts > div:last-child {
+    flex-grow: 1.5;
+  }
+  .sun .sun-verdicts dd {
+    /* Two lines, so a longer answer doesn't move the sliders. */
+    min-height: 3em;
+  }
+  .sun-when {
+    grid-area: when;
+  }
+  .sun-above {
+    grid-area: above;
+  }
+  .sun-move {
+    grid-area: move;
+    align-content: start;
+  }
+  .sun-key {
+    grid-area: key;
+  }
+}
+
+/* ---- best setups ---- */
+.sun-answers {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.sun .sun-answers h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.sun .sun-answers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sun .sun-answers li {
+  flex: 1 1 100%;
+  margin: 0;
+}
+.sun .sun-none {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.sun .sun-answers button {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 4px;
+  text-align: left;
+  align-content: start;
+}
+.sun .sun-answers button:hover {
+  border-color: var(--note);
+}
+.sun .sun-answers button[aria-pressed='true'] {
+  border-color: var(--note);
+  box-shadow: inset 0 0 0 1px var(--note);
+}
+.sun-answers strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.sun-answers button span {
+  color: var(--muted);
+}
+.sun-answers em::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--sun-good) var(--rating), var(--sun-poor));
+}
+.sun .sun-answers .sun-hint {
+  margin-top: 0.8rem;
+}
+@media (min-width: 48rem) {
+  .sun .sun-answers li {
+    flex: 0 1 17rem;
+  }
+  .sun .sun-answers .sun-none {
+    align-self: center;
+  }
+}
+
+/* ---- numbers ---- */
+.sun-numbers {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+}
+@media (min-width: 48rem) {
+  .sun-numbers {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+.sun .sun-tables dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sun .sun-tables dd {
+  display: grid;
+  text-align: right;
+  font-size: 0.82rem;
+}
+.sun-now {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.sun .sun-tall {
+  grid-template-columns: 5rem 4.25rem;
+  gap: 0.4rem;
+}
+/* Drawn like the shot, with its own light, so its colours don't follow the page's theme. */
+.sun-dome {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 3px;
+}
+.sun-dome:active {
+  cursor: grabbing;
+}
+.sun-dome :is(.sun-dome-ring, .sun-dome-path, .sun-dome-edge, .sun-dome-drop, .sun-dome-ray, .sun-dome-tripod) {
+  fill: none;
+}
+.sun-dome-ring {
+  stroke: #fff;
+  stroke-width: 0.5;
+}
+.sun-dome-path {
+  stroke: #ffc04d;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.sun-dome-hour {
+  fill: #fff;
+}
+.sun-dome-edge {
+  stroke: var(--muted);
+  stroke-width: 0.6;
+}
+.sun-dome-drop {
+  stroke: #fff;
+  stroke-width: 0.6;
+  stroke-opacity: 0.75;
+  stroke-dasharray: 2 2;
+}
+.sun-dome-ray {
+  stroke: #ffc04d;
+  stroke-width: 0.9;
+  stroke-opacity: 0.9;
+}
+.sun-dome-disc {
+  fill: #ffb02e;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.sun-dome-sun {
+  fill: transparent;
+  cursor: move;
+  touch-action: none;
+}
+.sun-dome-tripod {
+  stroke: #17181c;
+  stroke-width: 0.9;
+}
+.sun-dome-camera {
+  fill: #2442a8;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.sun-dome text {
+  font-family: var(--mono);
+  font-size: 5.6px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(16, 20, 30, 0.55);
+  stroke-width: 1.6;
+  pointer-events: none;
+  user-select: none;
+}
+.sun-dome .sun-dome-compass {
+  font-size: 7px;
+}
+.sun-dome .sun-view {
+  fill: #9db4ff;
+  fill-opacity: 0.28;
+}
+.sun-ring {
+  fill: none;
+  stroke: var(--rule);
+}
+.sun-camera path:first-child:not(:last-child) {
+  fill: var(--note);
+  fill-opacity: 0.14;
+}
+.sun-camera .sun-axis {
+  fill: none;
+  stroke: var(--note);
+  stroke-width: 2;
+}
+.sun-path {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 1.5;
+}
+.sun-ray {
+  stroke: var(--sun);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.sun-shadow {
+  stroke: var(--sun-shade);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sun-you {
+  fill: var(--ink);
+}
+.sun-disc {
+  fill: var(--sun);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.sun-disc.down {
+  fill: var(--bg);
+  stroke: var(--sun);
+}
+
+/* Leaflet's own stylesheet loads after this one, so overrides need the extra class. */
+.sun .sun-map {
+  /* Leaflet's panes use high z-indexes; keep them inside the map. */
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  background: var(--code-bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sun .leaflet-container {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+.sun .sun-map.leaflet-container a {
+  color: var(--note);
+}
+.sun .sun-map .leaflet-control-attribution,
+.sun .sun-map .leaflet-bar a {
+  color: var(--ink);
+  background: var(--bg);
+  border-color: var(--rule);
+}
+/* OpenStreetMap has no dark tiles: turn the light ones over and keep the hues. */
+:root[data-theme='dark'] .sun .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .sun .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85);
+  }
+}
+.sun-overlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sun-overlay .sun-camera path:first-child:not(:last-child) {
+  fill-opacity: 0.25;
+}
+.sun-overlay .sun-ray {
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.sun-overlay .sun-shadow {
+  stroke-width: 5;
+}
+.sun-handle {
+  fill: var(--note);
+  stroke: var(--bg);
+  stroke-width: 3;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+.sun-handle:active {
+  cursor: grabbing;
+}
+.sun-handle.unset {
+  fill: var(--bg);
+  stroke: var(--note);
+}
+
+/* ---- a booth of several ---- */
+.sun-booth-toggle {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.sun-booth {
+  width: 100%;
+  margin-top: 0.75rem;
+  scroll-margin-top: 1rem;
+}
+.sun .sun-booth-head h3,
+.sun .sun-booth-day h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.sun .sun-booth-head .sun-buttons {
+  margin: 0 0 1.25rem;
+}
+.sun-booth-head p:not(.sun-buttons) {
+  margin: 0.35rem 0 1.1rem;
+  font-size: 1rem;
+}
+.sun-booth .sun-settings > .sun-buttons {
+  align-items: end;
+}
+.sun-booth-desk {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-top: 1.1rem;
+}
+.sun-booth-plan {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+}
+.sun-booth-plan .sun-missing {
+  margin: 0;
+}
+.sun-booth-plan svg {
+  display: block;
+  width: 100%;
+  max-height: 52rem;
+  background: var(--code-bg);
+  border-radius: 3px;
+}
+.sun-booth-plan svg :is(path, polygon, polyline, circle, rect) {
+  vector-effect: non-scaling-stroke;
+}
+.sun-booth-plan svg text {
+  font-family: var(--mono);
+  font-size: 1.7px;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+.sun-booth-plan svg .sun-booth-size {
+  fill: var(--muted);
+}
+.sun-booth-floor {
+  fill: var(--bg);
+  stroke: var(--ink);
+  pointer-events: none;
+}
+.sun-booth-plan .sun-view {
+  pointer-events: none;
+}
+.sun-booth-drawing {
+  cursor: crosshair;
+}
+.sun-booth-grid,
+.sun-booth-wall,
+.sun-booth-parked,
+.sun-booth-chosen,
+.sun-booth-next,
+.sun-booth-corner {
+  fill: none;
+  pointer-events: none;
+}
+.sun-booth-grid {
+  stroke: var(--rule);
+}
+.sun-booth-wall {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.sun-booth-parked {
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+.sun-booth-chosen {
+  stroke: var(--note);
+  stroke-width: 4;
+}
+.sun-booth-wallhit {
+  stroke: transparent;
+  stroke-width: 22;
+  cursor: pointer;
+}
+.sun-booth-plan .sun-booth-block > polygon:first-child {
+  fill: var(--rule);
+}
+.sun-booth-plan .sun-booth-tent > polygon:first-child {
+  fill: var(--bg);
+  fill-opacity: 0.55;
+  stroke-dasharray: 5 3;
+}
+.sun-booth-next path {
+  stroke: var(--note);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.sun-booth-first {
+  fill: var(--bg);
+  stroke: var(--note);
+  stroke-width: 3;
+}
+:is(.sun-booth-thing, .sun-booth-mark) {
+  cursor: move;
+  touch-action: none;
+  outline: none;
+}
+.sun-booth-thing > polygon:first-child,
+.sun-booth-thing > rect {
+  fill: var(--code-bg);
+  stroke: var(--muted);
+}
+.sun-booth-thing:is([data-picked], :focus-visible) > polygon:first-child,
+.sun-booth-thing:is([data-picked], :focus-visible) > rect {
+  stroke: var(--note);
+  stroke-width: 2.5;
+}
+.sun-booth .sun-hit {
+  fill: transparent;
+  stroke: none;
+}
+.sun-booth .sun-glass {
+  fill: var(--ink);
+  fill-opacity: 0.45;
+}
+.sun-booth-door {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.sun-booth-camera {
+  fill: var(--note);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.sun-booth-mark:is([data-picked], :focus-visible) circle:not(.sun-hit) {
+  stroke: var(--note);
+  stroke-width: 3;
+}
+.sun-booth-side {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+.sun-booth-side .sun-verdicts {
+  margin-top: 0.6rem;
+}
+.sun-booth-picked {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sun-booth-picked :is(.wide, .sun-buttons, legend) {
+  grid-column: 1 / -1;
+}
+.sun-booth-picked label {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.sun .sun-booth-picked input {
+  width: 100%;
+  min-width: 0;
+  height: 2.3rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color-scheme: inherit;
+}
+.sun .sun-booth-picked .sun-unit input {
+  width: 5rem;
+}
+.sun-booth-picked legend {
+  padding: 0 0 0.5rem;
+}
+.sun-walls {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+}
+.sun-booth-day {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.75rem;
+}
+.sun .sun-booth-hours {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 4.4rem -0.4rem 10.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.sun .sun-booth-day ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.sun .sun-booth-day li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-align: right;
+}
+.sun .sun-booth-day li button {
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.sun .sun-booth-day li[data-picked] button {
+  color: var(--note);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.sun-booth-strip {
+  position: relative;
+  height: 1rem;
+  border-radius: 2px;
+}
+.sun-booth-strip i {
+  position: absolute;
+  inset-block: -0.2rem;
+  border-left: 2px solid var(--ink);
+}
+@media (min-width: 48rem) {
+  .sun-booth-desk {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 47.99rem) {
+  .sun .sun-booth-picked input {
+    height: 2.75rem;
+    font-size: 1rem;
+  }
+  .sun .sun-booth-day li {
+    grid-template-columns: 6.5rem minmax(0, 1fr) 2.8rem;
+    gap: 0.6rem;
+  }
+  .sun .sun-booth-hours {
+    margin: 0 3.4rem -0.4rem 7.1rem;
+  }
+  .sun .sun-booth-picked .sun-unit input {
+    width: 4.2rem;
+  }
+  .sun-booth-plan svg text {
+    font-size: 2.1px;
+  }
+}
+
+/* iPhones zoom the page when a field's text is under 16px, and fingers need more room. */
+@media (max-width: 47.99rem) {
+  .sun :is(.sun-fields, .sun-settings, .sun-tall) :is(input:not([type='radio']), select) {
+    font-size: 1rem;
+  }
+  .sun button {
+    padding-block: 0.6rem;
+  }
+  .sun .sun-switch label > span {
+    padding-block: 0.65rem;
+  }
+  .sun :is(.sun-settings :is(input:not([type='radio']), .sun-switch label > span), .sun-fields :is(input, select)) {
+    height: 2.75rem;
+  }
+  .sun summary {
+    padding-block: 0.4rem;
+  }
+  .sun-now {
+    min-height: 4.2em;
+  }
+  /* Room for two lines beside "Put back". */
+  .sun-move .sun-head {
+    min-height: 3.75rem;
+  }
+}
