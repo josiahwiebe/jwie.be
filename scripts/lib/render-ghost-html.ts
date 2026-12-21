@@ -201,7 +201,7 @@ export async function renderGhostHtml(html: string, options: Options) {
       properties: { className: ['heading-permalink'], ariaHidden: true, tabIndex: -1 },
       content: { type: 'text', value: '#' },
     })
-    .use(rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'], properties: { className: ['external-link'] } })
+    .use(rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
 
   const tree = (await processor.run(processor.parse(html))) as Root
   const deck = takeDeck(tree)

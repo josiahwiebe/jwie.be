@@ -551,11 +551,6 @@
     color: var(--note);
     text-decoration-color: currentColor;
   }
-  .prose .external-link::after {
-    content: '↗';
-    font-size: 0.75em;
-    margin-left: 0.1em;
-  }
   .prose ul,
   .prose ol {
     padding-left: 1.25em;
