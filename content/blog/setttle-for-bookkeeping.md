@@ -4,14 +4,14 @@ slug: setttle-for-bookkeeping
 date: '2026-10-29T11:45:00.000Z'
 updated: '2026-12-21T13:13:10.000Z'
 excerpt: ''
-feature_image: /img/setttle-for-bookkeeping/06-overview.png
+feature_image: /img/setttle-for-bookkeeping/06-overview-5293c153.png
 published: true
 ---
 I'm not particularly fond of bookkeeping for my own businesses. It can be tedious and easy to put off, then arduous when year-end comes.
 
 I've found bookkeeping for Shopify and Stripe sales particularly tricky, since you need to reconcile sales and deposits separately, net of fees, refunds and so on.
 
-![Setttle inbox showing a Shopify payout of 19 orders, less fees, matched to its bank deposit](/img/setttle-for-bookkeeping/01-payout-review.png)
+![Setttle inbox showing a Shopify payout of 19 orders, less fees, matched to its bank deposit](/img/setttle-for-bookkeeping/01-payout-review-bf6b5c6b.png)
 
 I'd been toying with the idea of building my own platform for some time, but the idea came to a head in summer, when I needed to set up my latest venture, [Black Spruce Dev](https://blackspruce.dev), and send an invoice. I'd been using Wave for years with some of my other businesses, and truly hated it (particularly the black box manner in which it does foreign exchange). I had some experience with QuickBooks as well, but neither Wave nor QuickBooks felt right for me – they weren't tailored for Canadians, they didn't integrate well with my other tools, and they were expensive.
 
