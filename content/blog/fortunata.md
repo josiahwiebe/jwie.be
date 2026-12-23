@@ -7,7 +7,7 @@ excerpt: ''
 published: true
 ---
 ^^^
-![](/img/fortunata/fortunata-blog-hero.webp)
+![](/img/fortunata/fortunata-blog-hero-de43901f.webp)
 ^^^ Fortunata, a shelf for your cocktails
 
 It all started with my Christmas gift idea, while building [Negroni Fortuna](https://jwww.me/playground/negroni). 
